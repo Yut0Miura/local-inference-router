@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Build with Go 1.27.5.
+
 ## [0.1.0]
 
 ### Added
