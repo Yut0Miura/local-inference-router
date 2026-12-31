@@ -4,6 +4,7 @@ package router
 import (
 	"errors"
 	"fmt"
+	"strings"
 	"sync"
 
 	"github.com/Yut0Miura/local-inference-router/internal/backend"
@@ -77,9 +78,11 @@ func NewState(cfg *config.Config, backends []*backend.Backend, m *metrics.Metric
 				return nil, fmt.Errorf("alias %q: unknown backend %q", aliasCfg.Name, routeCfg.Backend)
 			}
 			alias.routes = append(alias.routes, &Route{
-				Alias:         aliasCfg.Name,
-				Backend:       bs.backend,
-				UpstreamModel: routeCfg.UpstreamModel,
+				Alias:   aliasCfg.Name,
+				Backend: bs.backend,
+				// Validation checks the trimmed name, so the trimmed name is
+				// also what the backend must receive.
+				UpstreamModel: strings.TrimSpace(routeCfg.UpstreamModel),
 				Priority:      routeCfg.Priority,
 				Order:         i,
 			})

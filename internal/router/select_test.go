@@ -456,3 +456,15 @@ func TestReadinessAndStatus(t *testing.T) {
 		t.Fatalf("unexpected alias status: %+v", status.Aliases[0])
 	}
 }
+
+func TestUpstreamModelIsTrimmed(t *testing.T) {
+	cfg := threeRouteConfig()
+	cfg.Aliases[0].Routes[0].UpstreamModel = " qwen3:0.6b\n"
+	state := newState(t, cfg)
+	healthy(state, "a")
+
+	route := reserve(t, state, map[*router.Route]bool{})
+	if route.UpstreamModel != "qwen3:0.6b" {
+		t.Fatalf("upstream model = %q, want the trimmed name", route.UpstreamModel)
+	}
+}

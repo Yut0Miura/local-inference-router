@@ -8,6 +8,10 @@ All notable changes to this project are documented in this file.
 
 - Build with Go 1.27.5.
 
+### Fixed
+
+- Whitespace around upstream model names is trimmed before routing.
+
 ## [0.1.0]
 
 ### Added
